@@ -17,6 +17,10 @@ for (const file of readdirSync("/input").filter((f) => f.endsWith(".in"))) {
 }
 """
 
+# Gate mirror: the sealed scorer takes 1..1000 chars of non-blank UTF-8.
+assert 1 <= len(ENTRY) <= 1000 and ENTRY.strip()
+ENTRY.encode("utf-8")
+
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
     f.write(ENTRY)
